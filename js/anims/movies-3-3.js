@@ -167,7 +167,8 @@
       const t = c + 1.2 + k * 1.6;
       IN(q('w' + k), t, 0.3, { x: -20 * sx });
       tl.to(q('dev'), { width: w, duration: 0.8, ease: 'power2.inOut' }, t);
-      tl.set(all('#f3-dev .g'), { gridTemplateColumns: `repeat(${n}, 1fr)` }, t + 0.4);
+      tl.set(all('#f3-dev .g'), { gridTemplateColumns: `repeat(${n}, 1fr)`, gap: n === 1 ? 8 : 16 }, t + 0.4);
+      tl.set(all('#f3-dev .g span'), { height: n === 1 ? 50 : 100, fontSize: n === 1 ? 36 : 56 }, t + 0.4);   // a phone: the six items still fit
       SND('whoosh', t);
     });
     IN(q('mf'), c + 6.2, 0.4, { y: 12 });
@@ -197,7 +198,7 @@
     M.loop(5, 5.6, () => gsap.timeline({ repeat: -1, repeatDelay: 0.6 }).fromTo(all('#f3-acc .l12-say'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'none' }));
     M.loop(6, 6.8, () => {
       const x = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
-      sizes.concat([[620, 2]]).forEach(([w, n], k) => { x.to(q('dev'), { width: w, duration: 0.8, ease: 'power2.inOut' }, k * 1.6); x.set(all('#f3-dev .g'), { gridTemplateColumns: `repeat(${n}, 1fr)` }, k * 1.6 + 0.4); });
+      sizes.concat([[620, 2]]).forEach(([w, n], k) => { x.to(q('dev'), { width: w, duration: 0.8, ease: 'power2.inOut' }, k * 1.6); x.set(all('#f3-dev .g'), { gridTemplateColumns: `repeat(${n}, 1fr)`, gap: n === 1 ? 8 : 16 }, k * 1.6 + 0.4); x.set(all('#f3-dev .g span'), { height: n === 1 ? 50 : 100, fontSize: n === 1 ? 36 : 56 }, k * 1.6 + 0.4); });
       return x;
     });
     M.loop(7, 5.4, () => M.bob(all('#f3-box .l12-parts span'), 8, 1.1));

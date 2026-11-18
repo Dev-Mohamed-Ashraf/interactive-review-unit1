@@ -151,10 +151,10 @@
 .rm-ylbl { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-weight: 900; color: var(--muted); }
 .rm-xlbl { grid-column: 2; text-align: center; font-weight: 900; color: var(--muted); }
 .rm-grid { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 6px; direction: ltr; }
-.rm-axis-y, .rm-axis-x { font-size: .78rem; font-weight: 800; color: var(--muted); display: grid; place-items: center; }
+.rm-axis-y, .rm-axis-x { font-size: .88rem; font-weight: 800; color: var(--muted); display: grid; place-items: center; }
 .rm-cell { position: relative; aspect-ratio: 1.25; border-radius: 12px; display: grid; place-items: center; align-content: center; gap: 2px; color: #fff; border: 2px solid transparent; }
 .rm-cell.lv1 { background: #166534; } .rm-cell.lv2 { background: #a16207; } .rm-cell.lv3 { background: #c2410c; } .rm-cell.lv4 { background: #be123c; }
-.rm-cell-n { font-size: .7rem; font-weight: 800; opacity: .9; } .rm-cell-v { font-size: 1.35rem; }
+.rm-cell-n { font-size: .85rem; font-weight: 800; opacity: .9; } .rm-cell-v { font-size: 1.35rem; }
 .rm-cell.is-live { border-color: #fff; box-shadow: 0 0 0 4px var(--lesson); }
 .rm-cell.is-first { border-color: #fff; box-shadow: 0 0 24px #fb7185; }
 .rm-pin { position: absolute; top: -8px; inset-inline-end: -8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0f172a; font-weight: 600; box-shadow: 0 6px 14px -6px #000; }
@@ -165,7 +165,8 @@
 .rm-lab label { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; }
 .rm-slide { accent-color: var(--lesson); }
 .rm-res { text-align: center; } .rm-out { font-size: 1.4rem; }
-@container stage (max-width: 600px) { .rm-wrap { grid-template-columns: 1fr; } }
+@container stage (max-width: 520px) { .rm-wrap { grid-template-columns: 1fr; } }
+@container stage (max-width: 760px) { .rm-pin { width: 22px; height: 22px; top: -11px; inset-inline-end: -11px; font-size: .75rem; } }
 
 /* ---------- big step banner inside every chapter-2 SVG scene (C.banner) ---------- */
 .cy-banner rect { fill: var(--card); stroke: var(--lesson); stroke-width: 3; filter: drop-shadow(0 8px 18px rgba(0,0,0,.45)); }

@@ -26,12 +26,12 @@
         const env = (id, txt, c, y) => B.chip(id, 520, y || 368, txt, c + ' l12-env');
         return `
   <div id="w2-base" class="mv-stage">
-    <div id="w2-cl" class="l12u l12-win later" style="${B.at(70, 220, 420, 320)}"><div class="wbar"><i></i><i></i><i></i><span class="url" id="w2-url">🌐 shop.com</span></div>
+    <div id="w2-cl" class="l12u l12-win later" style="${B.at(70, 220, 440, 320)}"><div class="wbar"><i></i><i></i><i></i><span class="url" id="w2-url" style="font-size:26px;padding:0 12px">🌐 shop.com</span></div>
       <div class="wbody l12-lay">
         <div class="ly l0">💻 ${L('العميل', 'The client')}<div class="l12-field">🛒 ${L('صفحة المنتجات', 'products page')}</div></div>
         <div class="ly l1"><div class="l12-field">👤 ${L('اسم المستخدم', 'username')} <b>ahmed</b></div><div class="l12-field">🔑 ${L('كلمة المرور', 'password')} <b>••••</b></div></div>
         <div class="ly l2">☀️ ${L('الطقس', 'Weather')}<div class="l12-big2">${L('القاهرة', 'Cairo')} <bdi>31°</bdi></div></div></div></div>
-    ${B.svg('wire', 500, 360, 920, 40, '0 0 920 40', WIRE(920))}
+    ${B.svg('wire', 515, 360, 905, 40, '0 0 905 40', WIRE(905))}
     ${B.svg('rk', 1440, 200, 240, 330, '0 0 240 330', RACK)}
     ${B.ch('sv', 1690, 300, 'sm')}
     ${B.chip('slb', 1420, 128, '🖥️ ' + L('الخادم', 'The server'), 'c-green', 290)}

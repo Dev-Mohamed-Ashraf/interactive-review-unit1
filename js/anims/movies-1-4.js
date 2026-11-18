@@ -459,7 +459,7 @@
     IN(q('addr'), c + 0.4, 0.5, { x: -30 * sx });
     IN(Q('to1 to2'), c + 1.0, 0.4, { x: 30 * sx });
     tl.fromTo(q('pk1'), { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.2 }, c + 1.8);
-    tl.to(q('pk1'), { x: 260 * sx, y: -110, duration: 0.8, ease: 'power2.inOut' }, c + 2.0); SND('ok', c + 2.8);
+    tl.to(q('pk1'), { x: 140 * sx, y: -110, duration: 0.8, ease: 'power2.inOut' }, c + 2.0); SND('ok', c + 2.8);
     tl.fromTo(q('pk2'), { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.2 }, c + 3.2);
     tl.to(q('pk2'), { x: 160 * sx, y: 120, duration: 0.6, ease: 'power2.in' }, c + 3.4);
     tl.to(q('pk2'), { x: 120 * sx, y: 100, rotation: -30, opacity: 0, duration: 0.4 }, c + 4.0); SND('bad', c + 4.0);

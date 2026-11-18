@@ -145,7 +145,7 @@
     range(10).forEach((k) => {
       const t = c + 0.8 + k * 0.25, bounce = k % 5 < 3;
       tl.fromTo(all('#e3-door .v' + k), { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: (240 + (k % 5) * 40) * sx, duration: 0.4 }, t);
-      tl.to(all('#e3-door .v' + k), bounce ? { y: 200, duration: 0.4 } : { x: (660 + (k % 5) * 50) * sx, duration: 0.5 }, t + 0.6);
+      tl.to(all('#e3-door .v' + k), bounce ? { y: 182, duration: 0.4 } : { x: (660 + (k % 5) * 50) * sx, duration: 0.5 }, t + 0.6);
     });
     SND('bad', c + 3.6);
     IN(q('br'), c + 4.4, 0.5, { x: 40 * sx }); IN(q('exp'), c + 5.6, 0.4, { y: 12 });

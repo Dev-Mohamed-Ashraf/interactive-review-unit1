@@ -94,7 +94,7 @@
     const leave = (k, c) => { if (k > 0) OUT(q('s' + (k - 1)), c, 0.4); };
     const sel = (s) => all('#d2-pg ' + s);
     /* the messy page: every part starts off its line; principles bring it home */
-    const MESS = { '.t': { x: 40, y: 0 }, '.im': { x: -30, y: 40 }, '.nm': { x: 50, y: 50 }, '.pr': { x: -40, y: 90 }, '.bt': { x: 70, y: 60 }, '.ds': { x: -50, y: 0 } };
+    const MESS = { '.t': { x: 28, y: 0 }, '.im': { x: -30, y: 40 }, '.nm': { x: 50, y: 50 }, '.pr': { x: -40, y: 90 }, '.bt': { x: 70, y: 60 }, '.ds': { x: -28, y: 0 } };
     const card = (k, t) => { if (k > 0) OUT(q('cr' + (k - 1)), t, 0.3); IN(q('cr' + k), t + 0.3, 0.5, { x: 40 * sx }); };
 
     /* 0 — lost visitors */

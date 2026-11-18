@@ -105,6 +105,8 @@
 }
 
 /* ---------- player ---------- */
+/* big screens (TV, projector, wide monitors): the lesson may use more of the width */
+@media (min-width: 1600px) { .screen.player { max-width: min(1880px, 100%); } }
 .player { display: flex; flex-direction: column; height: 100vh; height: 100svh; padding-bottom: 0; }
 .player-top { flex: none; }
 .player-count { color: var(--muted); font-size: var(--fs-0); margin-inline-start: auto; }
@@ -327,6 +329,10 @@
 .offline-bar { height: 6px; border-radius: 9px; background: var(--surface-2); overflow: hidden; display: none; }
 .offline-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--ok)); }
 .offline-card.is-busy .offline-bar { display: block; }
+.unlock-card > div { display: grid; gap: 6px; flex: 1; }
+.unlock-row { display: flex; gap: 8px; }
+.unlock-in { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line-strong); background: var(--surface); color: inherit; font: inherit; }
+.unlock-card.is-ready { border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
 .offline-card.is-ready { border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
 
 /* home: one block per chapter */

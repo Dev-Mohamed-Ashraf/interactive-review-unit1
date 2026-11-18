@@ -42,7 +42,8 @@
           h('div', null, h('b', null, t({ ar: 'أوسمتي ومستواي', en: 'My badges & level' })), h('small', { class: 'muted' }, `${RV.store.game().badges.length} / ${Object.keys(RV.game.BADGES).length} 🏅`))),
         h('a', { class: 'extra-card card', href: '#/certificate' }, h('span', { class: 'extra-ico' }, '🎓'),
           h('div', null, h('b', null, t({ ar: 'شهادتك', en: 'Your certificate' })), h('small', { class: 'muted' }, t({ ar: 'اكتب اسمك واطبعها', en: 'Add your name and print' })))),
-        offlineCard());
+        offlineCard(),
+        unlockCard());
       const find = h('a', { class: 'home-search', href: '#/search' }, RV.icon('search'), t({ ar: 'دوّر على أي حاجة في المنهج…', en: 'Search anything in the course…' }));
       root.append(h('div', { class: 'screen home' }, top, hero, find, studyCard(), chapters, extras));
 
@@ -69,6 +70,42 @@
       card('#/exam', '📝', { ar: 'الامتحان الشامل', en: 'Full practice exam' }, { ar: 'بمؤقت وتحليل لكل درس', en: 'Timed, with a result per lesson' }),
       card('#/glossary', '📖', { ar: 'قاموس المصطلحات', en: 'Glossary' }, { ar: `${RV.lexicon.terms().length} مصطلح مترابطين`, en: `${RV.lexicon.terms().length} connected terms` }),
       card('#/print', '🖨️', { ar: 'الملخصات للطباعة', en: 'Printable summaries' }, { ar: 'ورقة مرسومة لكل درس', en: 'A designed sheet per lesson' }));
+  }
+
+  /** Small fixed hash (cyrb53) — keeps the unlock password out of the page source as plain text. */
+  function hash(str, seed) {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  const UNLOCK = 952143298211836;
+
+  /** The owner's password opens every lesson as if all its stations were finished. */
+  function unlockCard() {
+    const done = RV.store.setting('openAll');
+    const input = h('input', { type: 'password', class: 'unlock-in', autocomplete: 'off', placeholder: t({ ar: 'الباسورد', en: 'Password' }) });
+    const go = h('button', { class: 'btn btn-sm btn-primary', type: 'button' }, t({ ar: 'فعّل', en: 'Unlock' }));
+    const form = h('div', { class: 'unlock-row' }, input, go);
+    const card = h('div', { class: 'extra-card card unlock-card' + (done ? ' is-ready' : '') }, h('span', { class: 'extra-ico' }, done ? '🔓' : '🔑'),
+      h('div', null, h('b', null, t({ ar: 'فتح كل الدروس', en: 'Unlock all lessons' })),
+        done ? h('small', { class: 'muted' }, t({ ar: '✅ كل الدروس مفتوحة', en: '✅ All lessons are open' })) : form));
+    function tryIt() {
+      if (hash(input.value.trim(), 7) !== UNLOCK) {
+        RV.sound.play('bad'); RV.fx.toast(t({ ar: 'الباسورد غلط ❌', en: 'Wrong password ❌' })); input.select(); return;
+      }
+      RV.lessons.list().forEach((id) => (RV.lessons.get(id).stations || []).forEach((st) => {
+        if (!RV.store.station(id, st.id)) RV.store.complete(id, st.id, null);
+      }));
+      RV.store.setSetting('openAll', true);
+      RV.sound.play('ok');
+      RV.fx.toast(t({ ar: '🔓 اتفتحت كل الدروس', en: '🔓 All lessons unlocked' }));
+      RV.app.rerender();
+    }
+    go.addEventListener('click', tryIt);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryIt(); });
+    return card;
   }
 
   /** "Download for offline": one tap with internet → the whole review works with no internet (videos too). */

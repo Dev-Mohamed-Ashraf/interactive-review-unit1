@@ -22,7 +22,7 @@
 .et-dot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--card); border: 2px solid var(--line-strong); color: var(--muted); transition: all .35s; }
 .et-node.is-past .et-dot { border-color: var(--lesson); color: var(--lesson); }
 .et-node.is-active .et-dot { background: var(--lesson); color: var(--accent-ink); border-color: var(--lesson); transform: scale(1.15); box-shadow: 0 0 24px -2px var(--lesson); }
-.et-node-year { font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.et-node-year { font-size: .85rem; color: var(--muted); white-space: nowrap; }
 .et-node.is-active .et-node-year { color: var(--text); font-weight: 600; }
 @container stage (max-width: 520px) { .et-dot { width: 40px; height: 40px; font-size: 18px; } .et-line { top: 20px; } .et-node-year { font-size: .6rem; } .et-display { inset-block-end: 90px; } }
 
@@ -100,7 +100,7 @@
 .mf-val { font-weight: 600; color: var(--lesson); font-size: var(--fs-1); }
 .mf-stack { display: grid; grid-template-columns: repeat(4, 12px); gap: 3px; align-content: end; min-height: 60px; }
 .mf-stack i { width: 12px; height: 12px; border-radius: 3px; background: var(--lesson); box-shadow: 0 0 6px var(--lesson); }
-.mf-year { font-size: .72rem; color: var(--muted); }
+.mf-year { font-size: .85rem; color: var(--muted); }
 .mf-arrow { color: var(--gold); font-weight: 600; font-size: var(--fs-0); padding-bottom: 40px; }
 .mf-formula { display: flex; align-items: flex-start; gap: clamp(4px, 1vw, 12px); flex-wrap: wrap; justify-content: center; }
 .mf-part { display: grid; justify-items: center; gap: 2px; }
@@ -108,7 +108,7 @@
 .mf-main .mf-sym { font-size: clamp(2rem, 5vw, 3.6rem); }
 .mf-op, .mf-par { font-size: clamp(1.6rem, 3.6vw, 2.8rem); color: var(--muted); font-family: var(--mono); line-height: 1.1; }
 .mf-main .mf-op { font-size: clamp(2rem, 5vw, 3.6rem); }
-.mf-tag { font-size: .72rem; color: var(--muted); font-family: var(--font); white-space: nowrap; }
+.mf-tag { font-size: .85rem; color: var(--muted); font-family: var(--font); white-space: nowrap; }
 .p-n .mf-sym, .p-2n .mf-sym { color: var(--violet); background: rgba(167,139,250,.12); }
 .p-t .mf-sym, .p-t0 .mf-sym { color: var(--gold); }
 .p-N .mf-sym { color: var(--ok); background: var(--ok-bg); }
@@ -123,7 +123,7 @@
 .ms-line { position: relative; display: grid; gap: 0; padding: 4px 8px; border-radius: 8px; transition: background .3s; }
 .ms-line::after { content: ''; position: absolute; left: 8px; bottom: 0; height: 2px; width: var(--u, 0%); max-width: calc(100% - 16px); background: rgba(255,255,255,.3); border-radius: 2px; }
 .ms-line.is-current { background: rgba(255,255,255,.08); }
-.ms-label { font-size: .75rem; color: #9fe8c8; font-weight: 800; font-family: var(--font); }
+.ms-label { font-size: .88rem; color: #9fe8c8; font-weight: 800; font-family: var(--font); }
 .ms-math { font-size: clamp(1rem, 1.7vw, 1.45rem); font-weight: 600; letter-spacing: .01em; overflow-wrap: anywhere; }
 .ms-result .ms-math { color: #ffe27a; font-size: clamp(1.2rem, 2.2vw, 1.8rem); }
 .ms-given { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -193,7 +193,7 @@
 .det-lbl { font-size: 16px; fill: #22c55e !important; font-weight: 800; }
 .drive-hud { position: absolute; inset-inline-end: 10px; top: 10px; display: flex; gap: 8px; z-index: 3; }
 .hud-item { display: grid; justify-items: center; gap: 2px; padding: 8px 10px; border-radius: 14px; background: rgba(6,11,28,.8); border: 1px solid rgba(255,255,255,.15); color: #fff; min-width: 70px; backdrop-filter: blur(6px); }
-.hud-item small { font-size: .65rem; opacity: .7; }
+.hud-item small { font-size: .8rem; opacity: .7; }
 .hud-wheel { font-size: 28px; color: var(--accent); display: grid; }
 .hud-brake { width: 16px; height: 34px; border-radius: 6px; background: rgba(255,255,255,.12); display: flex; align-items: flex-end; overflow: hidden; }
 .hud-brake i { display: block; width: 100%; background: var(--bad); }
@@ -218,7 +218,7 @@
 .gap-line text { font-size: 18px; fill: #e2e8f0 !important; font-weight: 800; }
 .evc-hud { position: absolute; z-index: 3; top: 10px; inset-inline-start: 10px; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 20px); }
 .evc-hud > div { display: grid; padding: 6px 12px; border-radius: 12px; background: rgba(6,11,28,.82); color: #fff; border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); }
-.evc-hud small { font-size: .65rem; opacity: .75; }
+.evc-hud small { font-size: .8rem; opacity: .75; }
 .evc-hud b { font-size: 1.25rem; color: var(--gold); }
 .evc-hud span, .hud-item, .ms-chip { direction: ltr; unicode-bidi: isolate; }
 .evc-banner { position: absolute; z-index: 4; inset-inline: 5%; top: 34%; max-width: 620px; margin: 0 auto; text-align: center; padding: 12px 18px; border-radius: 16px; font-weight: 900; font-size: var(--fs-2); color: #fff; box-shadow: var(--shadow); }
@@ -278,7 +278,7 @@
 .qb-cell { fill: var(--violet); }
 .ms-chip { flex-direction: column; align-items: center; gap: 0; border-radius: 12px; padding: 4px 10px; }
 .ms-chip-top { display: inline-flex; gap: 6px; align-items: baseline; }
-.ms-chip-mean { font-family: var(--font); font-size: .66rem; color: #9fe8c8; font-weight: 700; direction: rtl; }
+.ms-chip-mean { font-family: var(--font); font-size: .8rem; color: #9fe8c8; font-weight: 700; direction: rtl; }
 .ms-tl-sym { font-size: 15px; fill: #9fe8c8 !important; font-weight: 600; }
 
 /* ---------- mooreSymbols (t, t₀ made concrete) ---------- */
@@ -298,7 +298,7 @@
 .sy-year { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: .03em; transform-origin: 50% 0; }
 .sy-chip { display: grid; justify-items: center; padding: 6px 12px; border-radius: 12px; background: var(--surface-2); }
 .sy-chip .mono { font-size: 1.15rem; font-weight: 600; }
-.sy-chip small { font-size: .72rem; color: var(--muted); }
+.sy-chip small { font-size: .85rem; color: var(--muted); }
 .sy-q { color: var(--lesson); display: inline-block; }
 .sy-mid { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
 .sy-track { position: relative; height: 54px; }
@@ -311,7 +311,7 @@
 .sy-tick.half.on { color: var(--violet); }
 .sy-counter { display: grid; justify-items: center; padding: 6px 14px; border-radius: 14px; background: var(--lesson-soft); border: 1px solid var(--lesson); }
 .sy-counter b { font-size: 1.8rem; color: var(--lesson); }
-.sy-counter span { font-size: .75rem; font-weight: 800; }
+.sy-counter span { font-size: .85rem; font-weight: 800; }
 .sy-results { display: grid; justify-items: center; gap: 4px; }
 .sy-res { font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 600; }
 .sy-res.big { font-size: clamp(1.4rem, 3.4vw, 2.4rem); color: var(--violet); }

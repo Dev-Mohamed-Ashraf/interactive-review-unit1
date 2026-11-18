@@ -224,7 +224,7 @@
 
     ${[['AI', L('ذكاء اصطناعي', 'AI'), 'c-blue'], ['ML', L('تعلّم آلي', 'machine learning'), 'c-green'], ['DL', L('تعلّم عميق', 'deep learning'), 'c-violet'], ['GenAI', L('توليدي', 'generative'), 'c-pink']]
       .map(([t, n, c], k) => B.card('p' + k, 130 + k * 425, 150, 380, 130, c, { h: `<bdi class="code">${t}</bdi>`, p: n })).join('')}
-    ${B.stamp('sx', 560, 196, '✗ ' + L('مش 4 تقنيات منفصلة جنب بعض', 'not 4 separate side-by-side technologies'))}
+    ${B.stamp('sx', 560, 300, '✗ ' + L('مش 4 تقنيات منفصلة جنب بعض', 'not 4 separate side-by-side technologies'))}
     ${B.svg('mini', 120, 320, 560, 420, '0 0 560 420', MININEST)}
     ${B.stamp('sok', 470, 668, '✓ ' + L('متداخلة', 'nested'), true)}
     ${B.flip('f1', 760, 330, 1040, 160, `<span class="ic">🤔</span><span>«${L('الذكاء الاصطناعي والتعلّم الآلي نفس المعنى', 'AI and machine learning mean the same')}»؟</span>`,

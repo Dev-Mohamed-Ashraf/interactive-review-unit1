@@ -155,5 +155,16 @@
 .hm-board #hm-skeytag { top: 192px; }
 /* the movie gets the full width (bigger characters and text); the explanation sits under it */
 /* (generalized: every teacher-driven movie anim — httpsMovie, mfaMovie, networkMovie, incidentMovie… — is named *Movie) */
+/* (a column of blocks, not a grid: in a grid the stage's height was settled first and its width followed the
+   1920:880 ratio — wider than a portrait tablet, so the movie was cut at the side; presentation mode keeps its own grid) */
 .split.split-wide:has(> .stage.anim-httpsMovie), .split.split-wide:has(> .stage[class*="Movie"]) { grid-template-columns: minmax(0, 1fr); }
-.stage.stage-wide.anim-httpsMovie, .stage.stage-wide[class*="Movie"] { min-height: 0; height: auto; aspect-ratio: 1920 / 880; max-height: 74vh; }
+.player:not(.is-present) .split.split-wide:has(> .stage.anim-httpsMovie), .player:not(.is-present) .split.split-wide:has(> .stage[class*="Movie"]) { display: flex; flex-direction: column; }
+.stage.stage-wide.anim-httpsMovie, .stage.stage-wide[class*="Movie"] { width: 100%; flex: none; min-height: 0; height: auto; aspect-ratio: 1920 / 880; max-height: 74vh; }
+/* portrait tablet: the movie is limited by the narrow width — suggest turning the device */
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1100px) {
+  .player:not(.is-present) .split.split-wide:has(> .stage[class*="Movie"])::before {
+    content: '🔄 لف الجهاز بالعرض عشان المشهد والكلام يكبروا'; align-self: center; padding: 6px 16px; border-radius: 99px;
+    font-size: var(--fs-0); font-weight: 800; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line);
+  }
+  html[lang="en"] .player:not(.is-present) .split.split-wide:has(> .stage[class*="Movie"])::before { content: '🔄 Turn the device sideways for a bigger scene and text'; }
+}

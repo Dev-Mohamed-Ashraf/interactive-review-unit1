@@ -168,8 +168,8 @@
     const signalPath = s('path', { class: 'signal-path', d: '' });
     const reactBar = s('rect', { x: 0, width: 0, y: 300, height: 14, rx: 7, class: 'react-bar' });
     const brakeBar = s('rect', { x: 0, width: 0, y: 300, height: 14, rx: 7, class: 'brake-bar' });
-    const barLbl = s('text', { y: 290, class: 'bar-lbl' }, '');
-    const brakeLbl = s('text', { y: 336, class: 'bar-lbl' }, '');
+    const barLbl = s('text', { y: 290, class: 'bar-lbl', 'text-anchor': 'end' }, '');
+    const brakeLbl = s('text', { y: 290, class: 'bar-lbl' }, '');
     const gapLine = s('g', { class: 'gap-line' }, s('line', { x1: X(PHYS.detectFront), x2: X(PHYS.ped), y1: 450, y2: 450 }), s('text', { x: (X(PHYS.detectFront) + X(PHYS.ped)) / 2, y: 475, 'text-anchor': 'middle' }, t({ ar: '25 متر', en: '25 m' })));
     svg.append(road, tower, cloud, signalPath, gapLine, reactBar, brakeBar, barLbl, brakeLbl, pedG, carG, packet);
 
@@ -192,6 +192,7 @@
       gsap.set(carG, { x: X(PHYS.startFront) - 38, y: lane });
       gsap.set(pedG, { x: X(PHYS.ped), y: 170 });
       gsap.set([alert, detBox, packet, signalPath, edgeChip, banner, reactBar, brakeBar, barLbl, brakeLbl, compare], { autoAlpha: 0 });
+      gsap.set(svg, { opacity: 1 });
       timerV.textContent = '0.00'; distV.textContent = '0.0'; speedV.textContent = '60';
       stage.classList.remove('is-crash', 'is-safe');
     }
@@ -234,7 +235,7 @@
         gsap.fromTo(alert, { scale: 2, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.4, ease: 'back.out(3)' });
         api.sound.play('bad');
         gsap.set(reactBar, { autoAlpha: 1, attr: { x: X(P.detectFront), width: 0 } });
-        gsap.set(barLbl, { autoAlpha: 1, attr: { x: X(P.detectFront) } });
+        gsap.set(barLbl, { autoAlpha: 1, attr: { x: X(P.detectFront) - 8 } });
         const viaCloud = m === 'cloud' || (m === 'custom' && latency > 0.2);
         barLbl.textContent = t(viaCloud ? { ar: '⏳ مستني رد السحابة…', en: '⏳ waiting for the cloud…' } : { ar: '⚡ قرار فوري', en: '⚡ instant decision' });
         if (viaCloud) {
@@ -253,7 +254,7 @@
         api.sound.play('beep');
         gsap.set([brakeBar, brakeLbl], { autoAlpha: 1 });
         gsap.set(brakeBar, { attr: { x: X(front), width: 0 } });
-        gsap.set(brakeLbl, { attr: { x: X(front) } });
+        gsap.set(brakeLbl, { attr: { x: X(front) + 8 } });
         brakeLbl.textContent = t({ ar: '🛑 بيفرمل', en: '🛑 braking' });
         gsap.to(packet, { autoAlpha: 0, duration: 0.2 });
         gsap.to(carG.querySelectorAll('.car-tail'), { fill: '#ff3b5c', duration: 0.1 });
@@ -295,6 +296,7 @@
       RV.dom.clear(compare);
       compare.append(row('cloud', '☁️', { ar: 'السحابة', en: 'Cloud' }), row('edge', '⚡', { ar: 'حوسبة طرفية', en: 'Edge computing' }));
       gsap.set(compare, { autoAlpha: 1 });
+      gsap.to(svg, { opacity: 0.2, duration: 0.3 });   // the road steps back so the two cards read cleanly
       gsap.from(compare.children, { y: 30, opacity: 0, stagger: 0.25, duration: 0.5, ease: 'back.out(1.6)' });
     }
 

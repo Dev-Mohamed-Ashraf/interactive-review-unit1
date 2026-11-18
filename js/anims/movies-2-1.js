@@ -442,7 +442,7 @@
     tl.to(q('p1'), { x: 280 * sx, duration: 0.8, ease: 'power1.in' }, c + 1.0);
     OUT(q('p1'), c + 1.8, 0.15);
     tl.fromTo(q('g1'), { opacity: 0, x: 280 * sx }, { opacity: 1, x: 280 * sx, duration: 0.15 }, c + 1.8);
-    tl.to(q('g1'), { x: 540 * sx, duration: 0.9, ease: 'power1.out' }, c + 2.0);
+    tl.to(q('g1'), { x: 320 * sx, duration: 0.9, ease: 'power1.out' }, c + 2.0);
     POP(q('hv'), c + 2.6, 0.4); SND('bad', c + 2.6);
     solve(0, c + 3.6);
 
@@ -495,7 +495,7 @@
 
     /* living loops */
     M.loop(0, 6.4, () => M.bob(Q('t0 t1 t2 t3'), 10, 1.2));
-    M.loop(1, 4.6, () => gsap.timeline({ repeat: -1, repeatDelay: 0.5 }).fromTo(q('g1'), { x: 280 * sx, opacity: 1 }, { x: 540 * sx, duration: 1.2, ease: 'none' }).to(q('g1'), { opacity: 0, duration: 0.2 }));
+    M.loop(1, 4.6, () => gsap.timeline({ repeat: -1, repeatDelay: 0.5 }).fromTo(q('g1'), { x: 100 * sx, opacity: 1 }, { x: 320 * sx, duration: 1.2, ease: 'none' }).to(q('g1'), { opacity: 0, duration: 0.2 }));
     M.loop(1, 4.6, () => M.breathe(q('hv'), 1.05, 0.9));
     M.loop(2, 5.0, () => M.breathe(q('ws'), 1.06, 0.9));
     M.loop(3, 5.8, () => M.breathe(q('hkx'), 1.05, 0.9));
