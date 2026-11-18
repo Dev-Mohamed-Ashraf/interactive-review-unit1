@@ -127,7 +127,7 @@
         if (busy) return;
         RV.sound.unlock();
         if (beat < cur.beats - 1) { beat++; cur.beat(beat); updateNav(); return; }
-        if (!cur.ready()) {
+        if (!cur.ready() && !RV.store.setting('openAll')) {   // unlocked with the owner's password: any question may be skipped
           RV.wkit.shake(nextBtn);
           RV.fx.toast(t({ ar: 'جاوب الأول 😉', en: 'Answer first 😉' }));
           return;
@@ -182,7 +182,7 @@
         prevBtn.disabled = i === 0 && beat === 0;
         const lastStep = i === total - 1 && beat >= cur.beats - 1;
         nextBtn.firstChild.textContent = RV.i18n.ui(lastStep ? 'finish' : 'next');
-        nextBtn.classList.toggle('is-waiting', !cur.ready() && beat >= cur.beats - 1);
+        nextBtn.classList.toggle('is-waiting', !cur.ready() && !RV.store.setting('openAll') && beat >= cur.beats - 1);
       }
 
       // ---------- finish ----------
