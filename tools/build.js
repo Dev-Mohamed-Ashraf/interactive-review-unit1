@@ -97,7 +97,8 @@ self.addEventListener('message', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== VERSION && k !== MEDIA).map((k) => caches.delete(k)));
+    // Only our own old versions: other apps on this origin (e.g. the grade-1 review, rv-g1t1-*) keep their caches.
+    await Promise.all(keys.filter((k) => k.startsWith('rv-u1-') && k !== VERSION).map((k) => caches.delete(k)));
     // drop videos that are no longer part of the app
     const m = await caches.open(MEDIA);
     for (const req of await m.keys()) { if (!VIDEOS.some((u) => req.url.endsWith(u))) await m.delete(req); }
