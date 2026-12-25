@@ -155,6 +155,44 @@ ALL_LESSONS.forEach((id) => {
   });
 });
 
+// ---------- «حل في الحصة» (term 2): parts, questions, detailed explanations ----------
+console.log('▶ Checking «حل في الحصة» (term 2)');
+{
+  const planIds = RV.classPlan.reduce((a, c) => a.concat(c.lessons.map((x) => x.id)), []);
+  if (planIds.length !== 9) fail(`class plan lists ${planIds.length} lessons, expected the 9 of the term-2 book`); else ok();
+  walkBi(RV.classPlan, 'classPlan');
+  const has = (v) => v && v.ar && v.en;
+  RV.classes.list().forEach((id) => {
+    const C = RV.classes.get(id), w0 = `class ${id}`;
+    if (!planIds.includes(id)) fail(`${w0}: not in js/class/plan.js`); else ok();
+    walkBi(C, w0); walkImgs(C, w0);
+    const pids = new Set();
+    C.parts.forEach((p) => {
+      const pw = `${w0}/${p.id}`;
+      if (pids.has(p.id)) fail(`${pw}: duplicate part id`); pids.add(p.id);
+      if (!has(p.title)) fail(`${pw}: part needs a bilingual title`);
+      if (!p.qs.length) fail(`${pw}: part has no questions`);
+      p.qs.forEach((q, k) => {
+        const w = `${pw}#${k} ${q.widget}`;
+        if (!['mcq', 'tf', 'match', 'classify', 'order', 'fill'].includes(q.widget)) { fail(`${w}: no typing in class — pick-only widgets`); return; }
+        const errs = RV.widgets.get(q.widget).validate(q) || [];
+        errs.forEach((e) => fail(`${w}: ${e}`));
+        if (quiz.longestIsAnswer(q)) fail(`${w}: the correct option is clearly the longest`); else ok();
+        if (q.widget === 'mcq' && q.options.length < 3) fail(`${w}: needs at least 3 options`);
+        if (q.whyNot && q.whyNot.length !== q.options.length) fail(`${w}: whyNot must have one entry per option`);
+        // every wrong answer must be able to show a detailed explanation with an example
+        if (q.widget === 'tf') q.items.forEach((it, i) => { if (!has(it.why) || !has(it.ex)) fail(`${w} item ${i}: needs why + ex`); else ok(); });
+        else if (!has(q.ex) || (q.widget !== 'match' && !has(q.why))) fail(`${w}: needs why + ex`); else ok();
+        if (q.widget === 'match' && (!q.whys || q.whys.length !== q.left.length)) fail(`${w}: needs one why per pair (whys)`);
+        if (q.widget === 'classify' && q.items.some((it) => !has(it.why))) fail(`${w}: every card needs a why`);
+        if (q.widget === 'tf' && q.items.length >= 4 && q.items.filter((it) => it.answer).length * 2 === q.items.length) fail(`${w}: a T/F set must not be half true, half false`);
+      });
+    });
+    if (C.parts.reduce((n, p) => n + p.qs.length, 0) < 30) fail(`${w0}: fewer than 30 questions`); else ok();
+  });
+  if (!RV.classes.has('5-1')) fail('class 5-1 (the first lesson) is missing'); else ok();
+}
+
 // every registered anim is used somewhere (dead-code check)
 const used = new Set();
 ALL_LESSONS.forEach((id) => RV.lessons.has(id) && RV.lessons.get(id).stations.forEach((st) => st.steps.forEach((s) => s.visual && used.add(s.visual.anim))));

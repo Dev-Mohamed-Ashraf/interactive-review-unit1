@@ -1,5 +1,6 @@
 /* widgets/tf.js — true / false statements (one or many).
- * q = { widget:'tf', prompt?, items:[{ text, answer:bool, explain }] } */
+ * q = { widget:'tf', prompt?, items:[{ text, answer:bool, explain, why?, ex? }] }
+ * (why/ex = detailed explanation, opened under a statement the student got wrong) */
 (function () {
   'use strict';
   const { h } = RV.dom;
@@ -59,7 +60,8 @@
           r.row.classList.add(right ? 'is-correct' : 'is-wrong', 'is-locked');
           (it.answer ? r.yes : r.no).classList.add('is-answer');
           if (!right) btn.classList.add('is-picked-wrong');
-          if (it.explain) { r.note.replaceChildren(RV.rich(it.explain)); gsap.from(r.note, { height: 0, opacity: 0, duration: 0.3 }); }
+          const more = W.detail(it.why || it.ex ? { why: it.why, ex: it.ex } : null, !right);
+          if (it.explain || more) { r.note.replaceChildren(it.explain ? RV.rich(it.explain) : ''); RV.dom.add(r.note, more); gsap.from(r.note, { height: 0, opacity: 0, duration: 0.3 }); }
           RV.sound.play(right ? 'ok' : 'bad');
           if (right) W.pop(r.row); else W.shake(r.row);
         } else {

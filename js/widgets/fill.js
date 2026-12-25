@@ -43,11 +43,15 @@
       });
 
       const bank = h('div', { class: 'fill-bank' });
-      const words = q.bank.map((w, i) => {
-        const b = h('button', { class: 'fill-word', type: 'button' }, RV.rich(w));
+      // the word bank comes in a new order each time, never the order of the blanks
+      const words = [];
+      const bOrder = q.fixedOrder ? q.bank.map((_, i) => i)
+        : RV.dom.shuffleUntil(q.bank.map((_, i) => i), (o) => q.answer.length > 1 && q.answer.every((a, k) => o[k] === a));
+      bOrder.forEach((i) => {
+        const b = h('button', { class: 'fill-word', type: 'button' }, RV.rich(q.bank[i]));
         b.addEventListener('click', () => tapWord(i));
         bank.appendChild(b);
-        return b;
+        words[i] = b;
       });
 
       el.append(W.header(q, 'tapFill'), para, bank);
@@ -94,7 +98,7 @@
         if (all || ctx.mode === 'test') {
           locked = true;
           if (!all) setTimeout(showAnswer, 1000);
-          W.feedback(el, all ? 'ok' : score ? 'partly' : 'bad', q.explain);
+          W.feedback(el, all ? 'ok' : score ? 'partly' : 'bad', q.explain, q.why || q.ex ? { why: q.why, ex: q.ex } : null);
           report({ correct: all && firstTry, score: firstTry ? score : 0, max: blanks.length });
         } else {
           firstTry = false;
@@ -113,7 +117,7 @@
         blanks.forEach((b) => { b.classList.remove('is-wrong'); b.classList.add('is-correct'); });
       }
 
-      return { reveal() { firstTry = false; showAnswer(); W.feedback(el, 'ok', q.explain); } };
+      return { reveal() { firstTry = false; showAnswer(); W.feedback(el, 'ok', q.explain, q.why || q.ex ? { why: q.why, ex: q.ex } : null); } };
     },
   });
 })();

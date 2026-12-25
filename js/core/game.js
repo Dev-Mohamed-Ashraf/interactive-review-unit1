@@ -130,7 +130,7 @@
       if (station.id === 'moore-math') award('moore');
       if (lesson.isChallenge) award('challenge');
       if (lesson.stations && lesson.stations.length && RV.store.lessonProgress(lesson) === 1) award('lesson');
-      const ch = lesson.isChallenge ? null : RV.chapterOf(lesson.id);
+      const ch = lesson.isChallenge || lesson.isClass ? null : RV.chapterOf(lesson.id);
       if (ch && RV.chapterLessons(ch).every((id) => RV.store.lessonProgress(RV.lessons.get(id)) === 1)) award('chapter');
     },
     event(name, data) {

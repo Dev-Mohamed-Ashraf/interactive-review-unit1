@@ -1,5 +1,6 @@
 /* widgets/mcq.js — multiple choice (single or multi-select).
- * q = { widget:'mcq', prompt, options:[bi], answer: i | [i,j], explain, fixedOrder? }
+ * q = { widget:'mcq', prompt, options:[bi], answer: i | [i,j], explain, fixedOrder?,
+ *       why?, ex?, whyNot?: [bi|null per option] }  ← detailed explanation (see wkit.detail)
  * Options are shown in a NEW random order every time (so the letter / position of the
  * right answer can never be memorised); "all/none of the above" stays last.
  * `fixedOrder: true` keeps the authored order (e.g. ordered numbers). */
@@ -67,6 +68,13 @@
         check();
       }
 
+      /** The detailed explanation, with why the student's own wrong pick is wrong. */
+      function detailFor(wrongPicks) {
+        if (!q.why && !q.ex) return null;
+        const notes = (wrongPicks || []).map((i) => q.whyNot && q.whyNot[i]).filter(Boolean);
+        return { why: q.why, ex: q.ex, picked: notes.length ? { ar: notes.map((x) => x.ar).join('\n'), en: notes.map((x) => x.en).join('\n') } : null };
+      }
+
       function check() {
         const right = answers.every((a) => chosen.has(a)) && chosen.size === answers.length;
         if (ctx.mode === 'exam') { // no verdict until the end; the choice can still change
@@ -82,11 +90,11 @@
           locked = true;
           buttons.forEach((b) => b.classList.add('is-locked'));
           chosen.forEach((i) => W.pop(buttons[i]));
-          W.feedback(el, 'ok', q.explain);
+          W.feedback(el, 'ok', q.explain, detailFor());
         } else {
           chosen.forEach((i) => { if (!answers.includes(i)) W.shake(buttons[i]); });
           if (ctx.mode === 'test') { locked = true; markAnswers(); }
-          W.feedback(el, 'bad', ctx.mode === 'test' ? q.explain : null);
+          W.feedback(el, 'bad', ctx.mode === 'test' ? q.explain : null, detailFor([...chosen].filter((i) => !answers.includes(i))));
           if (ctx.mode !== 'test') {
             setTimeout(() => {
               if (locked) return;
@@ -109,7 +117,7 @@
           locked = true;
           markAnswers();
           answers.forEach((a) => W.pop(buttons[a]));
-          W.feedback(el, 'ok', q.explain);
+          W.feedback(el, 'ok', q.explain, detailFor());
         },
       };
     },

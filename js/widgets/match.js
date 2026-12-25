@@ -1,5 +1,6 @@
 /* widgets/match.js — tap-to-pair matching (touch friendly).
- * q = { widget:'match', prompt, left:[bi], right:[bi], answer:[rightIdx per left], explain }
+ * q = { widget:'match', prompt, left:[bi], right:[bi], answer:[rightIdx per left], explain,
+ *       whys?: [bi per left] (why that pair belongs together), why?, ex? }
  * Tap a left card, then a right card. Lines are drawn between pairs. */
 (function () {
   'use strict';
@@ -122,8 +123,20 @@
         });
       }
 
+      /** Detailed explanation: one line per pair the student got wrong (with that pair's why). */
+      function detailFor(wrongs) {
+        if (!q.whys && !q.why && !q.ex) return null;
+        const list = (wrongs || []).map(([i, j]) => ({
+          label: { ar: `❌ «${RV.plain(q.left[i].ar)}» مش مع «${RV.plain(q.right[j].ar)}» ← الصح: «${RV.plain(q.right[q.answer[i]].ar)}»`,
+            en: `❌ "${RV.plain(q.left[i].en)}" doesn't go with "${RV.plain(q.right[j].en)}" → it's "${RV.plain(q.right[q.answer[i]].en)}"` },
+          text: q.whys && q.whys[i],
+        }));
+        return { list, why: q.why, ex: q.ex };
+      }
+
       function check() {
         let score = 0;
+        const wrongs = pairs.map((j, i) => [i, j]).filter(([i, j]) => j !== q.answer[i]);
         pairs.forEach((j, i) => {
           const ok = j === q.answer[i];
           if (ok) score++;
@@ -135,11 +148,11 @@
         if (all || ctx.mode === 'test') {
           locked = true;
           if (!all) showAnswer();
-          W.feedback(el, all ? 'ok' : score ? 'partly' : 'bad', q.explain);
+          W.feedback(el, all ? 'ok' : score ? 'partly' : 'bad', q.explain, detailFor(wrongs));
           report({ correct: all && firstTry, score: firstTry ? score : 0, max: q.left.length });
         } else {
           firstTry = false;
-          W.feedback(el, score ? 'partly' : 'bad', null);
+          W.feedback(el, score ? 'partly' : 'bad', null, detailFor(wrongs));
           setTimeout(() => {
             pairs.forEach((j, i) => { if (j !== q.answer[i]) pairs[i] = null; });
             [...L, ...R].forEach((b) => b.classList.remove('is-wrong'));
@@ -156,7 +169,7 @@
       }
 
       return {
-        reveal() { locked = true; firstTry = false; showAnswer(); W.feedback(el, 'ok', q.explain); },
+        reveal() { locked = true; firstTry = false; showAnswer(); W.feedback(el, 'ok', q.explain, detailFor([])); },
         destroy() { ro.disconnect(); },
       };
     },

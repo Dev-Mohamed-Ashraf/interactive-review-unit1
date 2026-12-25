@@ -45,7 +45,7 @@
         offlineCard(),
         unlockCard());
       const find = h('a', { class: 'home-search', href: '#/search' }, RV.icon('search'), t({ ar: 'دوّر على أي حاجة في المنهج…', en: 'Search anything in the course…' }));
-      root.append(h('div', { class: 'screen home' }, top, hero, find, studyCard(), chapters, extras));
+      root.append(h('div', { class: 'screen home' }, top, hero, find, classCard(), studyCard(), chapters, extras));
 
       gsap.timeline()
         .from('.home-kicker, .home-title, .home-sub, .home-by', { y: 30, opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out' })
@@ -55,6 +55,19 @@
       gsap.to('.orbit-node', { opacity: 0.35, duration: 1.6, repeat: -1, yoyo: true, stagger: 0.4, ease: 'sine.inOut' });
     },
   });
+
+  /** The way into «حل في الحصة» (term 2) — its own area, apart from the review lessons. */
+  function classCard() {
+    const ready = RV.classes.list().map((id) => RV.classes.get(id));
+    const n = ready.reduce((m, d) => m + RV.classStats(d).qs, 0);
+    return h('a', { class: 'class-banner card', href: '#/class' },
+      h('span', { class: 'class-banner-ico' }, '✍️'),
+      h('div', null,
+        h('small', null, t({ ar: 'الترم التاني', en: 'Term 2' })),
+        h('b', null, t({ ar: 'حل في الحصة', en: 'Solve in class' })),
+        h('span', { class: 'muted' }, t({ ar: `كل درس جزء جزء زي الكتاب · ${ready.length} دروس جاهزة · ${n} سؤال بشرح مفصّل`, en: `Every lesson part by part, like the book · ${ready.length} lessons ready · ${n} questions with detailed explanations` }))),
+      h('span', { class: 'challenge-go' }, RV.icon('arrowNext', 'flip-rtl')));
+  }
 
   /** The way into the mistakes notebook, with what is waiting there. */
   function studyCard() {

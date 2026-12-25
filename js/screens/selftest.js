@@ -20,6 +20,11 @@
         const lesson = RV.lessons.get(id);
         lesson.stations.forEach((st) => st.steps.forEach((step, k) => jobs.push({ lang, lesson, st, step, k })));
       }));
+      // «حل في الحصة» parts, in test mode (as the player runs them)
+      ['ar', 'en'].forEach((lang) => RV.classes.list().forEach((id) => RV.classes.get(id).parts.forEach((p) => {
+        const run = RV.classRun(id, p.id);
+        run.station.steps.forEach((step, k) => jobs.push({ lang, lesson: run.lesson, st: run.station, step, k, mode: 'test' }));
+      })));
 
       const origLang = RV.i18n.lang;
       const soundWas = RV.store.setting('sound');
@@ -40,7 +45,7 @@
           (job.step.q ? ':' + job.step.q.widget : '') + (job.step.visual ? ':' + job.step.visual.anim : '');
         current = where;
         try {
-          const inst = RV.steps[job.step.type].render(host, job.step, { lesson: job.lesson, station: job.st, mode: 'practice', onAnswer() {}, onReady() {} });
+          const inst = RV.steps[job.step.type].render(host, job.step, { lesson: job.lesson, station: job.st, mode: job.mode || 'practice', onAnswer() {}, onReady() {} });
           for (let b = 0; b < inst.beats; b++) inst.beat(b);
           if (inst.reveal) inst.reveal();
           inst.destroy();

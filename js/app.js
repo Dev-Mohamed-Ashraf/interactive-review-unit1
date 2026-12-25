@@ -13,6 +13,9 @@
  *   #/print[/<id>|/unit/<n>|/all] → printable summaries
  *   #/glossary[/<key>]      → the course dictionary
  *   #/search[/<query>]      → search the whole course
+ *   #/class                 → «حل في الحصة» (term 2): every lesson in book order
+ *   #/class/<id>            → one lesson's parts (the book's own sub-sections)
+ *   #/class/<id>/<partId>   → solve one part
  *   #/selftest              → mounts every step (QA)
  * ========================================================= */
 (function () {
@@ -33,6 +36,9 @@
     if (parts[0] === 'print') return { screen: 'print', what: parts[1], n: +parts[2] };
     if (parts[0] === 'glossary') return { screen: 'glossary', key: parts[1] };
     if (parts[0] === 'search') return { screen: 'search', query: decodeURIComponent(parts[1] || '') };
+    if (parts[0] === 'class' && parts[1] && parts[2]) return { screen: 'classPart', id: parts[1], part: parts[2] };
+    if (parts[0] === 'class' && parts[1]) return { screen: 'classLesson', id: parts[1] };
+    if (parts[0] === 'class') return { screen: 'classHub' };
     if (parts[0] === 'selftest') return { screen: 'selftest' };
     if (parts[0] === 'audit') return { screen: 'audit' };
     if (parts[0] === 'badges') return { screen: 'badges' };
@@ -68,6 +74,10 @@
         current = RV.screens.get('player').render(root, { lesson: RV.study.quickLesson(), station: RV.study.quickStation(r.lessonId) });
       } else if (r.screen === 'examRun') {
         current = RV.screens.get('player').render(root, { lesson: RV.study.examLesson(), station: RV.study.examStation(r.perLesson) });
+      } else if (r.screen === 'classPart') {
+        const run = RV.classRun(r.id, r.part);
+        if (!run) { location.replace('#/class'); return; }
+        current = RV.screens.get('player').render(root, run);
       } else if (r.screen === 'path') {
         current = RV.screens.get('path').render(root, { lessonId: r.lessonId });
       } else {

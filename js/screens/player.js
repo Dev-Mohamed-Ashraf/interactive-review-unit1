@@ -31,7 +31,7 @@
       const top = h('div', { class: 'topbar player-top' },
         h('a', { class: 'icon-btn', href: backHref, title: RV.i18n.ui('back') }, RV.icon('close')),
         h('div', { class: 'topbar-title' },
-          h('span', { class: 'chip mono' }, lesson.isExam ? '📝' : lesson.isQuick ? '⚡' : lesson.isReview ? '📒' : lesson.isChallenge ? '★' : lesson.id),
+          h('span', { class: 'chip mono' }, lesson.isExam ? '📝' : lesson.isQuick ? '⚡' : lesson.isReview ? '📒' : lesson.isChallenge ? '★' : lesson.isClass ? `✍️ ${lesson.ref}` : lesson.id),
           h('span', { class: 'player-station' }, t(station.title)), counter),
         lesson.isExam ? examClock() : RV.game.pill(),
         ttsBtn(),
@@ -110,7 +110,7 @@
             if (lesson.isExam) { results[i] = res; return; } // the latest choice counts; verdicts wait for the end
             if (!results[i]) { // only the first answer counts (no farming by retrying)
               RV.game.answer(res, nextBtn);
-              RV.study.record(steps[i].source || { lesson: lesson.id, station: station.id, step: i }, steps[i], res);
+              if (!lesson.isClass) RV.study.record(steps[i].source || { lesson: lesson.id, station: station.id, step: i }, steps[i], res); // («حل في الحصة» keeps its own scores)
             }
             if (!results[i] || !isTest) results[i] = results[i] || res;
           },
@@ -264,8 +264,8 @@
 
         const actions = h('div', { class: 'done-actions' },
           result && !(lesson.isReview && !lesson.left()) ? h('button', { class: 'btn', type: 'button', onClick: () => RV.app.rerender() }, RV.icon('refresh'), lesson.isReview ? t({ ar: 'راجع تاني', en: 'Review again' }) : RV.i18n.ui('retake')) : null,
-          h('a', { class: 'btn' + (nextSt ? '' : ' btn-primary'), href: backHref }, RV.icon(lesson.isChallenge ? 'home' : 'flag'), lesson.isReview ? t(lesson.title) : RV.i18n.ui(lesson.isChallenge ? 'home' : 'backToPath')),
-          nextSt ? h('a', { class: 'btn btn-primary', href: `#/l/${lesson.id}/s/${nextSt.id}` }, RV.i18n.ui('nextStation'), RV.icon('arrowNext', 'flip-rtl')) : null);
+          h('a', { class: 'btn' + (nextSt ? '' : ' btn-primary'), href: backHref }, RV.icon(lesson.isChallenge ? 'home' : 'flag'), lesson.isReview || lesson.isClass ? t(lesson.title) : RV.i18n.ui(lesson.isChallenge ? 'home' : 'backToPath')),
+          nextSt ? h('a', { class: 'btn btn-primary', href: lesson.stationHref ? lesson.stationHref(nextSt.id) : `#/l/${lesson.id}/s/${nextSt.id}` }, lesson.isClass ? t({ ar: 'الجزء اللي بعده', en: 'Next part' }) : RV.i18n.ui('nextStation'), RV.icon('arrowNext', 'flip-rtl')) : null);
 
         const card = h('div', { class: 'done card' },
           h('div', { class: 'done-badge' }, RV.icon(isTest ? 'trophy' : 'check')),

@@ -72,7 +72,7 @@
         if (right || ctx.mode === 'test') {
           locked = true;
           if (!right) setTimeout(showAnswer, 900);
-          W.feedback(el, right ? 'ok' : 'bad', q.explain);
+          W.feedback(el, right ? 'ok' : 'bad', q.explain, q.why || q.ex ? { why: q.why, ex: q.ex } : null);
           report({ correct: right && firstTry, score: right && firstTry ? 1 : 0, max: 1 });
         } else {
           firstTry = false;
@@ -90,7 +90,7 @@
       }
 
       return {
-        reveal() { locked = true; firstTry = false; showAnswer(); W.feedback(el, 'ok', q.explain); },
+        reveal() { locked = true; firstTry = false; showAnswer(); W.feedback(el, 'ok', q.explain, q.why || q.ex ? { why: q.why, ex: q.ex } : null); },
       };
     },
   });

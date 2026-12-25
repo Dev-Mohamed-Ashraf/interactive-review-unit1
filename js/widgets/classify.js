@@ -1,5 +1,6 @@
 /* widgets/classify.js — sort cards into groups (tap card → tap group).
- * q = { widget:'classify', prompt, groups:[{label, icon}], items:[{text, group}], explain } */
+ * q = { widget:'classify', prompt, groups:[{label, icon}], items:[{text, group, why?}], explain, why?, ex? }
+ * (item.why = why that card belongs to its group — listed for every card the student misplaced) */
 (function () {
   'use strict';
   const { h } = RV.dom;
@@ -20,6 +21,7 @@
       const placed = q.items.map(() => null);
       const firstTry = q.items.map(() => true);
       let active = null;
+      let revealing = false;
 
       const pool = h('div', { class: 'cls-pool' });
       const bins = h('div', { class: 'cls-bins', style: { '--n': q.groups.length } });
@@ -93,11 +95,22 @@
         cards.forEach((c, k) => c.classList.toggle('is-active', k === active));
         bins.classList.toggle('is-armed', active !== null);
       }
+      const missed = new Set(); // cards the student first dropped in a wrong group
+      function detailFor() {
+        if (!q.why && !q.ex && !q.items.some((it) => it.why)) return null;
+        const list = [...missed].map((i) => ({
+          label: { ar: `❌ «${RV.plain(q.items[i].text.ar)}» ← مكانها: ${RV.plain(q.groups[q.items[i].group].label.ar)}`,
+            en: `❌ "${RV.plain(q.items[i].text.en)}" → belongs in: ${RV.plain(q.groups[q.items[i].group].label.en)}` },
+          text: q.items[i].why,
+        }));
+        return { list, why: q.why, ex: q.ex };
+      }
       function drop_(gi) {
         if (active === null) return;
         const i = active;
         const it = q.items[i];
         const ok = it.group === gi;
+        if (!ok && firstTry[i] && active !== null && !revealing) missed.add(i);
         if (ok || ctx.mode === 'test') {
           placed[i] = gi;
           const card = cards[i];
@@ -124,13 +137,14 @@
         bins.classList.remove('is-armed');
         if (placed.every((p) => p !== null)) {
           const score = q.items.reduce((n, it2, k) => n + (placed[k] === it2.group && firstTry[k] ? 1 : 0), 0);
-          W.feedback(el, score === q.items.length ? 'ok' : score ? 'partly' : 'bad', q.explain);
+          W.feedback(el, score === q.items.length ? 'ok' : score ? 'partly' : 'bad', q.explain, detailFor());
           report({ correct: score === q.items.length, score, max: q.items.length });
         }
       }
 
       return {
         reveal() {
+          revealing = true;
           q.items.forEach((it, i) => { if (placed[i] === null) { firstTry[i] = false; active = i; drop_(it.group); } });
         },
       };

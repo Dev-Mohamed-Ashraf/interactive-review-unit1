@@ -55,6 +55,18 @@
     const at = st.steps.findIndex((s) => s.type === 'summary');
     st.steps.splice(at === -1 ? st.steps.length : at, 0, ...steps);
   };
+  /**
+   * «حل في الحصة» (term 2, in-class solving) — kept apart from the review lessons above, so the
+   * notebook, exam, glossary and search never see it. One entry per book lesson (js/class/class-*.js):
+   *   RV.addClass({ id: '5-1', title, color, cover, parts: [{ id, title, page, qs: [q, …] }] })
+   * Each q is a widget question; it is wrapped into a quiz step here, so content stays plain data.
+   */
+  RV.classPlan = []; // every term-2 lesson in book order: { id, chapter, title } (js/class/plan.js)
+  RV.classes = makeRegistry('class lesson');
+  RV.addClass = (def) => {
+    def.parts.forEach((p) => { p.steps = p.qs.map((q) => ({ type: 'quiz', q })); });
+    return RV.classes.add(def.id, def);
+  };
   /** Lessons of the unit that are actually loaded (missing ones are reported by tests). */
   RV.availableLessons = () => RV.chapters.reduce((all, c) => all.concat(RV.chapterLessons(c)), []);
 })();
