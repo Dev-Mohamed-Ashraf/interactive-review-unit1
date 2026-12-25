@@ -2,12 +2,28 @@
  * class/class-5-1-asm.js — lesson 5-1, questions worded like the ministry
  * assessments (term-1 «التقييمات» style: «اشرح… موضحًا»، «وضح المقصود بـ»،
  * «قارن بإيجاز بين… من حيث»، «أي من الخيارات التالية يمثل…»، «ما المصطلح الذي يشير إلى…»).
- * Essay ones are model-answer choices. Each is added to the end of its book part.
+ * Essay ones are model-answer choices. All of them form one extra part, «أسئلة على نمط
+ * التقييمات», after the book parts; each question's tag names the lesson section it covers.
  * ========================================================= */
 (function () {
   const ASM = { ar: "📝 على نمط التقييمات", en: "📝 Assessment style" };
   const ASM_E = { ar: "📝 مقالي على نمط التقييمات ← اختار الإجابة النموذجية", en: "📝 Assessment-style essay → pick the model answer" };
-  const add = (pid, qs) => RV.addClassQs("5-1", pid, qs);
+  const SEC = {
+    stage: { ar: "مرحلة جمع البيانات", en: "The data-collection stage" },
+    types: { ar: "البيانات الأولية والثانوية", en: "Primary & secondary data" },
+    sampling: { ar: "أخذ العينات", en: "Sampling" },
+    bias: { ar: "تحيز أخذ العينات", en: "Sampling bias" },
+    engineer: { ar: "موقف تطبيقي", en: "Applied situation" },
+    review: { ar: "الدرس كله", en: "The whole lesson" },
+  };
+  const all = [];
+  const add = (sec, qs) => qs.forEach((q) => {
+    const s = SEC[sec];
+    q.tag = q.tag === ASM_E
+      ? { ar: "✍️ مقالي · " + s.ar + " ← اختار الإجابة النموذجية", en: "✍️ Essay · " + s.en + " → pick the model answer" }
+      : { ar: "📝 " + s.ar, en: "📝 " + s.en };
+    all.push(q);
+  });
 
   /* ───── 1 · the data-collection stage ───── */
   add("stage", [
@@ -348,4 +364,10 @@
       why: { ar: "«ناقش» = ماتقولش صح أو غلط وبس؛ قول **إمتى** تصح وإمتى لأ: الحجم بيفيد **بعد** ما الطريقة تكون عادلة.", en: "\"Discuss\" = don't just say true/false; say **when** it holds: size helps only **once** the method is fair." },
       ex: { ar: "استطلاع أونلاين جاب 50,000 صوت ممكن يطلع أبعد عن الحقيقة من 400 مختارين بالقرعة.", en: "An online poll with 50,000 votes can be further from the truth than 400 chosen by lottery." } },
   ]);
+
+  RV.addClassPart("5-1", {
+    id: "asm", page: { ar: "4–10", en: "4–11" },
+    title: { ar: "أسئلة على نمط التقييمات", en: "Assessment-style questions" },
+    qs: all,
+  });
 })();

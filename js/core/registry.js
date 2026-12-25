@@ -67,12 +67,10 @@
     def.parts.forEach((p) => { p.steps = p.qs.map((q) => ({ type: 'quiz', q })); });
     return RV.classes.add(def.id, def);
   };
-  /** More questions for one part, from a separate file (e.g. class-5-1-asm.js, assessment-style). */
-  RV.addClassQs = (id, pid, qs) => {
-    const p = RV.classes.get(id).parts.find((x) => x.id === pid);
-    if (!p) throw new Error(`addClassQs: no part "${pid}" in class ${id}`);
-    p.qs.push(...qs);
-    p.steps = p.qs.map((q) => ({ type: 'quiz', q }));
+  /** Add one more part to a class lesson, from a separate file (e.g. class-5-1-asm.js). */
+  RV.addClassPart = (id, part) => {
+    part.steps = part.qs.map((q) => ({ type: 'quiz', q }));
+    RV.classes.get(id).parts.push(part);
   };
   /** Lessons of the unit that are actually loaded (missing ones are reported by tests). */
   RV.availableLessons = () => RV.chapters.reduce((all, c) => all.concat(RV.chapterLessons(c)), []);
