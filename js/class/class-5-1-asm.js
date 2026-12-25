@@ -22,7 +22,7 @@
     q.tag = q.tag === ASM_E
       ? { ar: "✍️ مقالي · " + s.ar + " ← اختار الإجابة النموذجية", en: "✍️ Essay · " + s.en + " → pick the model answer" }
       : { ar: "📝 " + s.ar, en: "📝 " + s.en };
-    all.push(q);
+    all.push({ sec, q });
   });
 
   /* ───── 1 · the data-collection stage ───── */
@@ -365,9 +365,117 @@
       ex: { ar: "استطلاع أونلاين جاب 50,000 صوت ممكن يطلع أبعد عن الحقيقة من 400 مختارين بالقرعة.", en: "An online poll with 50,000 votes can be further from the truth than 400 chosen by lottery." } },
   ]);
 
+  /* ───── points not yet asked above (key fact, guiding question, simple random,
+     response bias, reducing time/location bias, own old data, new context) ───── */
+  add("stage", [
+    { widget: "mcq", tag: ASM_E, prompt: { ar: "اشرح الفكرة الأساسية للدرس: «التحليل الجيد يبدأ بالجمع الجيد، ولا يدعم استنتاجات صحيحة سوى العينة غير المتحيزة».", en: "Explain the lesson's key fact: \"Good analysis starts with good collection, and only an unbiased sample supports valid conclusions.\"" },
+      options: [
+        { ar: "جودة النتائج محدودة بجودة البيانات؛ فلا يصلح التحليل الدقيق بيانات جُمعت بطريقة خاطئة، ولا يصح تعميم نتيجة عينة لا تمثل المجتمع حتى لو كانت حساباتها سليمة", en: "Results are limited by the data; precise analysis can't fix badly collected data, and a sample that doesn't represent the population can't be generalized even with correct sums" },
+        { ar: "التحليل الدقيق يصلح أي أخطاء في جمع البيانات؛ لذلك لا يهم كيف تُجمع البيانات أو من تُجمع منه ما دام المحلل ماهرًا في استخدام الأدوات الحسابية", en: "Precise analysis fixes any collection mistake; so it doesn't matter how or from whom data is gathered as long as the analyst is skilled with tools" },
+        { ar: "العينة المتحيزة تعطي نتائج صحيحة إذا كان حجمها كبيرًا جدًا؛ لأن كثرة الأفراد تلغي أثر طريقة الاختيار مهما كانت غير عادلة أو محدودة بفئة معينة", en: "A biased sample gives correct results if it is very large; many people cancel the effect of the selection method however unfair or narrow it is" },
+        { ar: "المقصود أن جمع البيانات أهم من التحليل لأنه يستغرق وقتًا أطول؛ فكل مرحلة تستغرق وقتًا أطول تكون أهم تلقائيًا من المراحل الأقصر منها", en: "It means collection matters more than analysis because it takes longer; any stage that takes longer is automatically more important than shorter ones" },
+      ], answer: 0,
+      whyNot: [null,
+        { ar: "الكتاب بيقول العكس بالظبط: التحليل **مش** بيصلّح الجمع الوحش.", en: "The book says exactly the opposite: analysis does **not** fix bad collection." },
+        { ar: "الحجم مش بيلغي التحيز؛ الفكرة الأساسية بتقول «**غير المتحيزة** بس».", en: "Size doesn't cancel bias; the key fact says \"**only unbiased**\"." },
+        { ar: "الأهمية مش بالوقت؛ الجمع أساس لأن التحليل **مبني عليه**.", en: "Importance isn't about time; collection is the base because analysis is **built on it**." }],
+      why: { ar: "الفكرة الأساسية فيها جزئين: (1) **الجمع الجيد أولًا**، (2) **العينة غير المتحيزة شرط** للاستنتاج الصحيح.", en: "The key fact has two halves: (1) **good collection first**, (2) **an unbiased sample is required** for valid conclusions." },
+      ex: { ar: "ميزان مضبوط بيوزن صح… بس لو حطيت عليه برتقانة واحدة مش هتعرف وزن الصندوق كله.", en: "An accurate scale weighs correctly… but one orange on it won't tell you what the whole box weighs." } },
+  ]);
+  add("types", [
+    { widget: "mcq", tag: ASM,
+      prompt: { ar: "استخدم باحث بيانات جمعها هو نفسه منذ عامين لغرض مختلف عن دراسته الحالية. ما نوع هذه البيانات بالنسبة لدراسته الحالية؟", en: "A researcher downloads a ready dataset that a sports club published last year, to use it in his current study. What type of data is it for his study?" },
+      options: [
+        { ar: "بيانات ثانوية", en: "Secondary data" },
+        { ar: "بيانات أولية", en: "Primary data" },
+        { ar: "بيانات حصر شامل", en: "Complete-survey data" },
+        { ar: "بيانات متحيزة حتمًا", en: "Data that is surely biased" },
+      ], answer: 0,
+      whyNot: [null,
+        { ar: "إنه جمعها بنفسه مش كفاية؛ اتجمعت **زمان لغرض تاني**، فبالنسبة للدراسة الحالية بقت ثانوية.", en: "He didn't collect it — the club did, for its own purpose. Downloading isn't collecting." },
+        { ar: "الحصر طريقة (سؤال الكل)، مش نوع حسب المصدر والغرض.", en: "A census is a method (ask everyone), not a type by source and purpose." },
+        { ar: "مش لازم تكون متحيزة؛ بس لازم **تتحقق** من مناسبتها.", en: "It isn't necessarily biased; it just has to be **checked** for fit." }],
+      why: { ar: "الكتاب العربي: البيانات اللي **سبق جمعها لغرض آخر** ثانوية — حتى لو الباحث نفسه اللي جمعها زمان. المعيار: **لغرض الدراسة الحالية ولا لأ**.", en: "Secondary = **already collected** (by others, for another purpose) and reused. The test: was it gathered **for this study** or not?" },
+      ex: { ar: "استبيان عملته السنة اللي فاتت عن الكانتين، ودلوقتي بتستخدمه في بحث عن النوم = ثانوي.", en: "Club attendance figures you download for a project on teenagers' exercise = secondary." } },
+  ]);
+  add("sampling", [
+    { widget: "mcq", tag: ASM, prompt: { ar: "ما المقصود بـ«المعاينة العشوائية البسيطة»؟", en: "What is meant by simple random sampling?" },
+      options: [
+        { ar: "اختيار أفراد بالقرعة بحيث يكون لكل فرد فرصة", en: "Picking members by lottery so everyone has a chance" },
+        { ar: "اختيار الأفراد الأقرب إلى الباحث مكانًا", en: "Picking the members nearest to the researcher" },
+        { ar: "اختيار أفراد من فئة واحدة يحددها الباحث", en: "Picking members from one group the researcher sets" },
+        { ar: "سؤال كل أفراد المجتمع واحدًا بعد الآخر", en: "Asking every member of the population one by one" },
+      ], answer: 0,
+      whyNot: [null,
+        { ar: "الأقرب = سهولة الوصول = **تحيز**، مش عشوائية.", en: "The nearest = easy access = **bias**, not random." },
+        { ar: "فئة واحدة = تحيز؛ العشوائية على **المجتمع كله**.", en: "One group = bias; random is over the **whole population**." },
+        { ar: "سؤال الكل = **حصر شامل**.", en: "Asking everyone = a **census**." }],
+      why: { ar: "الكتاب: «طريقة أساسية وسهلة الفهم» — كل فرد له فرصة يتختار بالصدفة. (والكتاب العربي بيضيف: محتاجة **إطار** يعني قائمة بالكل نختار منها).", en: "The book: a basic, easy-to-understand method — every member has a chance of being picked by chance." },
+      ex: { ar: "تكتب أسامي الـ800 طالب في ورق، تحطهم في كيس، وتسحب 40 من غير ما تبص.", en: "Write all 800 names on slips, put them in a bag and draw 40 without looking." } },
+
+    { widget: "mcq", tag: ASM_E, prompt: { ar: "كيف يمكن لعينة صغيرة أن تمثل مجتمعًا إحصائيًا كبيرًا بعدالة؟ وضح إجابتك.", en: "How can a small sample fairly represent a large population? Explain your answer." },
+      options: [
+        { ar: "إذا اختيرت بطريقة عادلة تعطي كل الفئات فرصة، كالاختيار العشوائي من قائمة الكل أو من كل طبقة بنسبتها، فتصبح نموذجًا مصغرًا يشبه المجتمع", en: "If it is chosen fairly so every group has a chance — random from a full list or from each stratum by its share — it becomes a small model of the population" },
+        { ar: "لا يمكن ذلك أبدًا؛ فالعينة الصغيرة لا تمثل المجتمع مهما كانت طريقة اختيارها، ولا بد دائمًا من سؤال جميع أفراد المجتمع دون استثناء", en: "It never can; a small sample never represents the population whatever the method, and everyone must always be asked without exception" },
+        { ar: "إذا اختير أفرادها من الأشخاص الأكثر اهتمامًا بالموضوع فقط؛ لأنهم يعرفون عنه أكثر من غيرهم فتكون إجاباتهم معبرة عن رأي الجميع", en: "If its members are only the people keenest on the topic; they know more about it, so their answers speak for everyone" },
+        { ar: "إذا أُجري الاستطلاع في مكان واحد مزدحم ووقت واحد ثابت؛ لأن الزحام يضمن وجود أنواع كثيرة من الناس في نفس المكان والوقت", en: "If the poll is done in one busy place at one fixed time; crowds guarantee many kinds of people in the same place and time" },
+      ], answer: 0,
+      whyNot: [null,
+        { ar: "ممكن طبعًا؛ ده سبب وجود أخذ العينات أصلًا (الشكل 5.1.1).", en: "Of course it can; that's why sampling exists (Figure 5.1.1)." },
+        { ar: "المهتمين بس = **تحيز اختيار ذاتي**.", en: "Only the keen = **self-selection bias**." },
+        { ar: "مكان ووقت واحد = **تحيز وقت/موقع**، مهما كان زحمة.", en: "One place and time = **time/location bias**, however crowded." }],
+      why: { ar: "ده **السؤال الرئيس** للدرس. الإجابة: العدالة في **طريقة الاختيار** هي اللي بتخلي العينة الصغيرة «نسخة مصغرة» من الكل.", en: "This is the lesson's **guiding question**. Answer: fairness in **how members are chosen** makes a small sample a \"mini copy\" of the whole." },
+      ex: { ar: "40 طالب بالقرعة من كل الصفوف بنسبهم ممكن يعرّفوك رأي الـ800 أحسن من 300 من صف واحد.", en: "40 students drawn from all grades by share can tell you the 800's view better than 300 from one grade." } },
+  ]);
+  add("bias", [
+    { widget: "mcq", tag: ASM, prompt: { ar: "ما نوع التحيز الذي ينتج عندما يعطي المشاركون إجابات غير دقيقة، كأن يذكر الطلاب أنهم يذاكرون أكثر من الحقيقة؟", en: "What kind of bias results when people give inaccurate answers, such as students saying they study more than they really do?" },
+      options: [
+        { ar: "تحيز الاستجابة", en: "Response bias" },
+        { ar: "تحيز الوقت والموقع", en: "Time and location bias" },
+        { ar: "تحيز الاختيار الذاتي", en: "Self-selection bias" },
+        { ar: "تحيز سهولة الوصول", en: "Easy-access bias" },
+      ], answer: 0,
+      whyNot: [null,
+        { ar: "الوقت والمكان بيأثروا في **مين** اتسأل، مش في صدق إجابته.", en: "Time and place affect **who** is asked, not how truthful the answer is." },
+        { ar: "الاختيار الذاتي = **مين قرر يشارك**، مش دقة الإجابة.", en: "Self-selection = **who chose to take part**, not answer accuracy." },
+        { ar: "سهولة الوصول = سألنا القريبين؛ المشكلة هنا في **الإجابة** نفسها.", en: "Easy access = asking those nearby; here the problem is the **answer** itself." }],
+      why: { ar: "تحيز الاستجابة = الإجابة **نفسها** مش دقيقة (كسوف، أو سؤال موجِّه). الكتاب العربي بيقول إن **صياغة الأسئلة بعناية** بتقلله، وده غير تحيز اختيار العينة.", en: "Response bias = the **answer itself** is inaccurate (embarrassment, or a leading question). **Careful wording** reduces it." },
+      ex: { ar: "«بتغسل سنانك مرتين في اليوم؟» — ناس كتير هتقول أيوه حتى لو مش بيعملوا كده.", en: "\"Do you brush your teeth twice a day?\" — many will say yes even if they don't." } },
+
+    { widget: "mcq", tag: ASM, prompt: { ar: "أي من الإجراءات التالية يقلل «تحيز الوقت والموقع» في استطلاع رأي سكان مدينة؟", en: "Which action reduces time and location bias in a poll of a city's residents?" },
+      options: [
+        { ar: "توزيع الاستطلاع على أوقات وأماكن مختلفة", en: "Spreading the poll over different times and places" },
+        { ar: "زيادة العدد في نفس المكان ونفس الوقت", en: "More people at the same place and the same time" },
+        { ar: "نشره على صفحة يجيب عنها من يرغب", en: "Posting it on a page for whoever wants to answer" },
+        { ar: "سؤال أصدقاء الباحث في الحي فقط", en: "Asking only the researcher's friends in the area" },
+      ], answer: 0,
+      whyNot: [null,
+        { ar: "نفس المكان والوقت = نفس الفئة، بس عدد أكبر منها.", en: "Same place and time = the same group, just more of it." },
+        { ar: "ده بيعمل **اختيار ذاتي** — تحيز تاني.", en: "That creates **self-selection** — another bias." },
+        { ar: "ده **سهولة وصول** — تحيز تاني.", en: "That's **easy access** — another bias." }],
+      why: { ar: "تحيز الوقت/الموقع بيحصل لأن الوقت والمكان **بيحصروا** العينة؛ العلاج إنك **تنوّع** الأوقات والأماكن علشان كل الفئات توصلها.", en: "Time/location bias happens because time and place **limit** the sample; the fix is to **vary** times and places so every group is reached." },
+      ex: { ar: "بدل محطة واحدة الظهر: محطات وأسواق ونوادي، الصبح وبالليل وفي الإجازة.", en: "Instead of one station at noon: stations, markets and clubs, mornings, evenings and weekends." } },
+  ]);
+  add("engineer", [
+    { widget: "mcq", tag: ASM_E, prompt: { ar: "افترض أن شركة أرادت معرفة رأي سكان المدينة في خدمة جديدة، فسألت المتسوقين في مركز تجاري كبير مساء يوم الجمعة. حدد نوع التحيز المحتمل، واقترح تعديلًا يقلله.", en: "A company wants the city residents' view of a new service and asks shoppers at a big mall on Friday evening. Name the likely bias and suggest a change that reduces it." },
+      options: [
+        { ar: "تحيز الوقت والموقع؛ لأن رواد المول في هذا الوقت فئة معينة. ويقل بأخذ عينة عشوائية من سكان أحياء مختلفة في أوقات وأيام متنوعة", en: "Time/location bias; mall-goers at that time are one kind of people. It drops with a random sample of residents from different areas at varied times and days" },
+        { ar: "لا يوجد تحيز؛ لأن المول مكان كبير يزوره عدد ضخم من الناس، فيكفي زيادة عدد المتسوقين الذين يُسألون في نفس المكان والوقت", en: "No bias; the mall is big and visited by huge numbers, so it is enough to ask more shoppers at the same place and time" },
+        { ar: "تحيز الاستجابة فقط؛ لأن المتسوقين يكذبون دائمًا في إجاباتهم. ويقل بتغيير مكان الاستطلاع إلى مول آخر أكبر في نفس الوقت", en: "Only response bias; shoppers always lie. It drops by moving the poll to a bigger mall at the same time" },
+        { ar: "تحيز الاختيار الذاتي؛ لأن الشركة اختارت المول بنفسها. ويقل بسؤال موظفي الشركة فقط لأنهم يعرفون الخدمة الجديدة جيدًا", en: "Self-selection bias, because the company chose the mall. It drops by asking only company staff since they know the service well" },
+      ], answer: 0,
+      whyNot: [null,
+        { ar: "الحجم مش بيصلّح إن كل اللي اتسألوا من نوع واحد (ناس بتتسوق الجمعة بالليل).", en: "Size doesn't fix everyone being one kind (Friday-evening shoppers)." },
+        { ar: "«بيكدبوا دايمًا» مش صح، ومول تاني في نفس الوقت = نفس المشكلة.", en: "\"Always lie\" isn't true, and another mall at the same time = the same problem." },
+        { ar: "الاختيار الذاتي = الناس اختارت تشارك؛ وسؤال الموظفين تحيز أكبر.", en: "Self-selection = people chose to join; asking staff is even more biased." }],
+      why: { ar: "ده نفس فكرة «طبّق ما تعلمته في سياق جديد» (المول). اللي مش بيروحوا المول، أو بيشتغلوا الجمعة بالليل، غايبين.", en: "Same idea as the book's \"new context\" (the mall). People who don't go to malls, or work Friday evenings, are missing." },
+      ex: { ar: "كبار السن واللي ساكنين بعيد عن المول تقريبًا مش هيتسألوا — ورأيهم ممكن يكون مختلف جدًا.", en: "Older people and those living far from the mall are barely asked — and their view may differ a lot." } },
+  ]);
+
   RV.addClassPart("5-1", {
     id: "asm", page: { ar: "4–10", en: "4–11" },
     title: { ar: "أسئلة على نمط التقييمات", en: "Assessment-style questions" },
-    qs: all,
+    // grouped in the lesson's own order (stage → types → sampling → bias → applied → whole lesson)
+    qs: Object.keys(SEC).reduce((qs, k) => qs.concat(all.filter((x) => x.sec === k).map((x) => x.q)), []),
   });
 })();
